@@ -11,8 +11,11 @@ import model.*;
 import repository.OrdenEnvioRepository;
 
 import java.util.List;
+import java.util.Objects;
 
 public class FormularioOrdenController {
+
+    private static final String RUTA_CSS = "/css/estilos.css";
 
     @FXML private Label lblTituloFormulario;
     @FXML private Label lblSubtituloFormulario;
@@ -49,6 +52,7 @@ public class FormularioOrdenController {
 
     private OrdenEnvioRepository repository;
     private OrdenEnvio ordenEnEdicion;
+    private String codigoRemitenteOriginal;
     private boolean guardadoExitoso = false;
 
     @FXML
@@ -61,17 +65,30 @@ public class FormularioOrdenController {
         spnCantidad.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 500, 1));
         spnKilometros.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 150, 5));
 
-        cmbEstado.setItems(FXCollections.observableArrayList("Pendiente", "En proceso", "Finalizada"));
-        cmbEstado.getSelectionModel().selectFirst();
+        cmbEstado.setItems(FXCollections.observableArrayList(
+                OrdenEnvio.ESTADO_PENDIENTE,
+                OrdenEnvio.ESTADO_EN_PROCESO,
+                OrdenEnvio.ESTADO_FINALIZADA
+        ));
+        cmbEstado.setValue(OrdenEnvio.ESTADO_PENDIENTE);
 
-        cmbPrioridad.setItems(FXCollections.observableArrayList("Normal", "Urgente", "Express"));
-        cmbPrioridad.getSelectionModel().selectFirst();
+        cmbPrioridad.setItems(FXCollections.observableArrayList(
+                EnvioDocumentos.PRIORIDAD_NORMAL,
+                EnvioDocumentos.PRIORIDAD_URGENTE
+        ));
+        cmbPrioridad.setValue(EnvioDocumentos.PRIORIDAD_NORMAL);
 
-        cmbTamano.setItems(FXCollections.observableArrayList("Pequeño", "Mediano", "Grande"));
-        cmbTamano.getSelectionModel().selectFirst();
+        cmbTamano.setItems(FXCollections.observableArrayList(
+                EnvioPaquete.TAMANO_PEQUENO,
+                EnvioPaquete.TAMANO_MEDIANO
+        ));
+        cmbTamano.setValue(EnvioPaquete.TAMANO_PEQUENO);
 
-        cmbProteccion.setItems(FXCollections.observableArrayList("Estándar", "Reforzada", "Frágil"));
-        cmbProteccion.getSelectionModel().selectFirst();
+        cmbProteccion.setItems(FXCollections.observableArrayList(
+                EnvioPaquete.PROTECCION_SIMPLE,
+                EnvioPaquete.PROTECCION_REFORZADA
+        ));
+        cmbProteccion.setValue(EnvioPaquete.PROTECCION_SIMPLE);
     }
 
     private void configurarListeners() {
@@ -100,14 +117,15 @@ public class FormularioOrdenController {
         this.ordenEnEdicion = ordenEditar;
 
         try {
-            List<Remitente> remitentes = repository.listarRemitentes();
+            List<Remitente> remitentes = repository.obtenerTodosLosRemitentes();
             cmbRemitente.setItems(FXCollections.observableArrayList(remitentes));
 
             if (ordenEditar == null) {
                 lblTituloFormulario.setText("Nueva Solicitud de Envío");
                 lblSubtituloFormulario.setText("Complete los antecedentes operativos de la orden y su remitente");
-                txtCodigo.setText(repository.generarSiguienteCodigoOrden());
-                txtCodigoRemitente.setText(repository.generarSiguienteCodigoRemitente());
+                cmbEstado.setValue(OrdenEnvio.ESTADO_PENDIENTE);
+                cmbEstado.setDisable(true);
+
                 if (!remitentes.isEmpty()) {
                     cmbRemitente.getSelectionModel().selectFirst();
                 } else {
@@ -121,18 +139,22 @@ public class FormularioOrdenController {
         }
     }
 
-    private void cargarDatosEdicion(OrdenEnvio orden, List<Remitente> remitentes) throws PersistenciaException {
+    private void cargarDatosEdicion(OrdenEnvio orden, List<Remitente> remitentes) {
+        this.codigoRemitenteOriginal = orden.getRemitente().getCodigo();
+
         lblTituloFormulario.setText("Editar Solicitud " + orden.getCodigo());
         lblSubtituloFormulario.setText("Modifique los datos de la solicitud seleccionada");
         btnGuardar.setText("Actualizar Solicitud");
 
         txtCodigo.setText(orden.getCodigo());
+        txtCodigo.setDisable(true);
         txtDescripcion.setText(orden.getDescripcion());
         spnCantidad.getValueFactory().setValue(orden.getCantidadEnvios());
+        cmbEstado.setDisable(false);
         cmbEstado.setValue(orden.getEstado());
-        txtCodigoRemitente.setText(repository.generarSiguienteCodigoRemitente());
 
         rbRemitenteExistente.setSelected(true);
+        rbNuevoRemitente.setDisable(true);
         for (Remitente r : remitentes) {
             if (r.getCodigo().equals(orden.getRemitente().getCodigo())) {
                 cmbRemitente.setValue(r);
@@ -154,10 +176,14 @@ public class FormularioOrdenController {
     @FXML
     private void handleGuardar() {
         try {
+            // Confirmar ediciones escritas manualmente en los Spinners antes de leer su valor
+            spnCantidad.increment(0);
+            spnKilometros.increment(0);
+
             String codigo = txtCodigo.getText().trim();
             String descripcion = txtDescripcion.getText().trim();
             int cantidad = spnCantidad.getValue();
-            String estado = cmbEstado.getValue();
+            String estado = (ordenEnEdicion == null) ? OrdenEnvio.ESTADO_PENDIENTE : cmbEstado.getValue();
 
             Remitente remitente;
             boolean crearRemitente = rbNuevoRemitente.isSelected();
@@ -200,15 +226,12 @@ public class FormularioOrdenController {
 
             if (ordenEnEdicion == null) {
                 if (crearRemitente) {
-                    repository.guardarOrdenConNuevoRemitente(orden, remitente);
+                    repository.registrarOrdenConNuevoRemitente(orden, remitente);
                 } else {
-                    repository.guardarOrden(orden);
+                    repository.registrarOrden(orden);
                 }
             } else {
-                if (crearRemitente) {
-                    repository.registrarNuevoRemitente(remitente);
-                }
-                repository.actualizarOrden(orden);
+                repository.actualizarOrden(orden, codigoRemitenteOriginal);
             }
 
             guardadoExitoso = true;
@@ -217,7 +240,7 @@ public class FormularioOrdenController {
         } catch (ValidacionException e) {
             mostrarAlerta(Alert.AlertType.WARNING, "Validación de Datos", e.getMessage());
         } catch (PersistenciaException e) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Error de Persistencia", e.getMessage());
+            mostrarAlerta(Alert.AlertType.ERROR, "Error de Persistencia MySQL", e.getMessage());
         }
     }
 
@@ -239,8 +262,11 @@ public class FormularioOrdenController {
     private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {
         Alert alert = new Alert(tipo);
         alert.setTitle(titulo);
-        alert.setHeaderText(null);
+        alert.setHeaderText(titulo);
         alert.setContentText(mensaje);
+        alert.getDialogPane().getStylesheets().add(
+                Objects.requireNonNull(getClass().getResource(RUTA_CSS)).toExternalForm()
+        );
         alert.showAndWait();
     }
 }

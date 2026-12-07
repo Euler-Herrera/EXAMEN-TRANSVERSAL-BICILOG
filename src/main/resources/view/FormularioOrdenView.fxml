@@ -14,7 +14,6 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
@@ -25,9 +24,6 @@
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="controller.FormularioOrdenController">
 
-    <!-- ==================================================================
-         Encabezado Editorial del Formulario
-         ================================================================== -->
     <top>
         <VBox spacing="4.0" styleClass="header-panel">
             <Label fx:id="lblTituloFormulario"
@@ -39,9 +35,6 @@
         </VBox>
     </top>
 
-    <!-- ==================================================================
-         Cuerpo Desplazable con Secciones en Tarjetas
-         ================================================================== -->
     <center>
         <ScrollPane fitToWidth="true"
                     style="-fx-background-color: transparent; -fx-background: transparent;">
@@ -63,7 +56,6 @@
 
                             <Label text="Código de Orden:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
                             <TextField fx:id="txtCodigo"
-                                       disable="true"
                                        promptText="ENV-0001"
                                        GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
@@ -116,7 +108,6 @@
                                          toggleGroup="$tgModoRemitente" />
                         </HBox>
 
-                        <!-- Subpanel: Remitente Existente -->
                         <VBox fx:id="boxRemitenteExistente" spacing="6.0">
                             <Label text="Remitente registrado:" />
                             <ComboBox fx:id="cmbRemitente"
@@ -124,7 +115,6 @@
                                       promptText="Seleccione un remitente..." />
                         </VBox>
 
-                        <!-- Subpanel: Nuevo Remitente -->
                         <GridPane fx:id="gridNuevoRemitente"
                                   hgap="14.0"
                                   managed="false"
@@ -137,8 +127,7 @@
 
                             <Label text="Código Remitente:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
                             <TextField fx:id="txtCodigoRemitente"
-                                       disable="true"
-                                       promptText="ENT-0001"
+                                       promptText="REM-0001"
                                        GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
                             <Label text="Nombre / Empresa:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
@@ -160,7 +149,6 @@
                                text="3. Detalles de Envío de Documentos" />
 
                         <StackPane>
-                            <!-- Panel Documentos -->
                             <GridPane fx:id="gridDocumentos" hgap="14.0" vgap="12.0">
                                 <columnConstraints>
                                     <ColumnConstraints percentWidth="34.0" />
@@ -179,7 +167,6 @@
                                           GridPane.columnIndex="1" GridPane.rowIndex="1" />
                             </GridPane>
 
-                            <!-- Panel Paquete -->
                             <GridPane fx:id="gridPaquete"
                                       hgap="14.0"
                                       managed="false"
@@ -207,9 +194,6 @@
         </ScrollPane>
     </center>
 
-    <!-- ==================================================================
-         Barra Inferior de Confirmación
-         ================================================================== -->
     <bottom>
         <HBox alignment="CENTER_RIGHT" spacing="12.0" styleClass="barra-herramientas">
             <Region HBox.hgrow="ALWAYS" />

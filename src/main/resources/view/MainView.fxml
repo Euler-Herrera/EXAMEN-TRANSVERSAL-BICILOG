@@ -3,11 +3,15 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<BorderPane prefHeight="620.0" prefWidth="960.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+<BorderPane prefHeight="620.0" prefWidth="960.0"
+            styleClass="root"
+            stylesheets="@../css/estilos.css"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="controller.MainController">
 
     <top>
-        <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="header-bar">
+        <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="top-bar">
             <VBox spacing="2.0">
                 <Label styleClass="header-title" text="BiciLog Sistema de Envíos en Bicicleta"/>
                 <Label styleClass="header-subtitle"
@@ -28,7 +32,7 @@
                 <Insets bottom="16.0" left="20.0" right="20.0" top="16.0"/>
             </padding>
 
-            <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="card-panel">
+            <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="form-card">
                 <Label styleClass="section-title" text="Buscar:"/>
                 <TextField fx:id="txtBuscar" prefWidth="280.0"
                            promptText="Código (ENV-0001) o nombre del remitente..."/>
@@ -54,10 +58,10 @@
                 </columnResizePolicy>
             </TableView>
 
-            <HBox alignment="CENTER_LEFT" spacing="16.0" styleClass="footer-bar">
-                <Label fx:id="lblConteoRegistros" text="Solicitudes visibles: 0"/>
+            <HBox alignment="CENTER_LEFT" spacing="16.0" styleClass="summary-panel">
+                <Label fx:id="lblConteoRegistros" styleClass="summary-label" text="Solicitudes visibles: 0"/>
                 <Region HBox.hgrow="ALWAYS"/>
-                <Label fx:id="lblTotalValor" styleClass="total-label" text="Total acumulado (CLP): $0"/>
+                <Label fx:id="lblTotalValor" styleClass="summary-label" text="Total acumulado (CLP): $0"/>
             </HBox>
         </VBox>
     </center>
