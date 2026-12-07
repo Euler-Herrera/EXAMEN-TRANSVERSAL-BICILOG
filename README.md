@@ -215,6 +215,8 @@ classDiagram
 - **Modelo entidad-relación:** database/MER-BiciLog.png
 - **Script de creación y datos ficticios:** `database/bicilog.sql`
 - **Conexión:** está centralizada en `database.ConexionMySQL`, que se conecta a `jdbc:mysql://localhost:3306/bicilog_db` con el usuario `alumno_java`, que solo tiene privilegios de `SELECT`, `INSERT`, `UPDATE` y `DELETE`. El script SQL crea ese usuario.
+- 
+- ![Modelo entidad-relación de BiciLog]()
 
 ### Representación de los subtipos
 
