@@ -212,7 +212,7 @@ classDiagram
 ## Base de datos
 
 - **Motor:** MySQL 8.0.16 o superior (desde esa versión MySQL aplica realmente las restricciones `CHECK`).
-- **Modelo entidad-relación:** database/MER-BiciLog.png
+- **Modelo entidad-relación:** ´database/MER-BiciLog.png´
 - **Script de creación y datos ficticios:** `database/bicilog.sql`
 - **Conexión:** está centralizada en `database.ConexionMySQL`, que se conecta a `jdbc:mysql://localhost:3306/bicilog_db` con el usuario `alumno_java`, que solo tiene privilegios de `SELECT`, `INSERT`, `UPDATE` y `DELETE`. El script SQL crea ese usuario.
 - 
