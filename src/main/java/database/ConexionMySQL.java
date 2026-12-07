@@ -4,7 +4,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 public final class ConexionMySQL {
     private static final String URL =
-            "jdbc:mysql://localhost:3306/bicilog_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Santiago";
+            "jdbc:mysql://127.0.0.1:3306/bicilog_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Santiago";
     private static final String USUARIO = "alumno_java";
     private static final String CLAVE = "BiciLog2026!";
 
