@@ -1,3 +1,7 @@
+//(Clase Hija): También hereda de OrdenEnvio e implementa Resumible.
+// Agrega tamano (pequeño o mediano) y proteccion (simple o reforzada), y calcula su valor
+// sumando la tarifa del tamaño más el recargo de protección, multiplicado por la cantidad.
+
 package model;
 
 public class EnvioPaquete extends OrdenEnvio implements Resumible {

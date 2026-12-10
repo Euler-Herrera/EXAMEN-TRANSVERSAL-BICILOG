@@ -5,8 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="3ad3ab71-0746-4f9f-a333-a110208b9d96" name="Changes" comment="feat: validar formatos ENV/ENT, rangos 1-100 y 1-500, y filtros RF3/RF4/RF6">
-      <change afterPath="$PROJECT_DIR$/database/MER-BiciLog.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/EnvioDocumentos.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/EnvioDocumentos.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/EnvioPaquete.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/EnvioPaquete.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/OrdenEnvio.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/OrdenEnvio.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/Remitente.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/Remitente.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/Resumible.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/Resumible.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/ValidacionException.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/ValidacionException.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -52,6 +58,8 @@
   "keyToString": {
     "Application.Launcher.executor": "Run",
     "Application.MainApp.executor": "Run",
+    "Maven.EFT-BiciLog-007D [clean,install,-U].executor": "Run",
+    "Maven.EFT-BiciLog-007D [javafx:run].executor": "Run",
     "Maven.EFT-BiciLog-007D [org.openjfx:javafx-maven-plugin:0.0.8:run].executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
@@ -72,6 +80,12 @@
     "settings.editor.selected.configurable": "preferences.pluginManager"
   }
 }]]></component>
+  <component name="RunAnythingCache">
+    <option name="myCommands">
+      <command value="mvn clean install -U" />
+      <command value="mvn javafx:run" />
+    </option>
+  </component>
   <component name="RunManager" selected="Application.Launcher">
     <configuration name="Launcher" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="ALTERNATIVE_JRE_PATH" value="$USER_HOME$/.jdks/ms-21.0.13.0.2" />
@@ -116,8 +130,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63" />
-        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63" />
+        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10315.125" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10315.125" />
       </set>
     </attachedChunks>
   </component>

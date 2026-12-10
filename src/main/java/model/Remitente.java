@@ -1,3 +1,6 @@
+// Representa al cliente que solicita el envío. Guarda su codigo (ENT-0000), nombre y correo.
+// Aquí se valida que los datos no vengan vacíos y que el correo tenga un formato válido.
+
 package model;
 
 import java.util.Objects;

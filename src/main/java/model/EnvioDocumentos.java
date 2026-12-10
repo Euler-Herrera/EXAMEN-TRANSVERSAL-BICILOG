@@ -1,3 +1,7 @@
+//(Clase Hija): Hereda de OrdenEnvio e implementa Resumible.
+// Agrega sus dos atributos propios (kilometros entre 1 y 500, y prioridad normal o urgente)
+// y programa su propia fórmula en calcularValor() (cantidad × km × tarifa).
+
 package model;
 
 public class EnvioDocumentos extends OrdenEnvio implements Resumible {

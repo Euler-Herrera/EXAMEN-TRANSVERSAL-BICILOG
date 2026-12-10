@@ -1,3 +1,9 @@
+//(Clase Abstracta): Es la clase padre de todos los envíos.
+// Contiene lo que tienen en común (codigo, descripcion, cantidadEnvios, estado
+// y el objeto Remitente asociado).
+// Es abstract porque en BiciLog no puedes crear un "envío genérico"; obliga a sus clases hijas
+// a definir cómo calcular su propio precio mediante el metodo abstracto calcularValor().
+
 package model;
 
 import java.util.Objects;
